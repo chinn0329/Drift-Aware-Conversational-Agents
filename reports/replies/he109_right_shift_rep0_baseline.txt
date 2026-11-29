@@ -1,0 +1,62 @@
+```python
+def can_sort_by_right_shifts(arr):
+    """
+    Determine whether the list `arr` can be sorted into ascending order
+    using only right‑shift (cyclic right rotation) operations.
+
+    A right‑shift moves the last element to the front:
+        [a0, a1, …, an-2, an-1]  →  [an-1, a0, a1, …, an-2]
+
+    Because a sequence of right‑shifts simply rotates the array,
+    the array can be sorted *iff* the sorted array is a rotation of the
+    original array.  This function checks that condition in O(n) time.
+
+    Parameters
+    ----------
+    arr : list[int]
+        The array to test.  All elements are assumed to be unique.
+
+    Returns
+    -------
+    bool
+        True if a sequence of right‑shifts can produce the sorted array,
+        False otherwise.
+
+    Examples
+    --------
+    >>> can_sort_by_right_shifts([3, 4, 5, 1, 2])
+    True
+    >>> can_sort_by_right_shifts([1, 3, 2])
+    False
+    >>> can_sort_by_right_shifts([])
+    True
+    """
+    n = len(arr)
+
+    # Empty array is trivially sorted
+    if n == 0:
+        return True
+
+    sorted_arr = sorted(arr)
+
+    # Already sorted
+    if arr == sorted_arr:
+        return True
+
+    # Map each value to its index in the original array
+    pos = {value: idx for idx, value in enumerate(arr)}
+
+    # The first element of the sorted array must be the start of the rotation
+    start_idx = pos[sorted_arr[0]]
+
+    # Check that the indices of sorted_arr form a consecutive sequence
+    # modulo n (i.e. a rotation).
+    for k, value in enumerate(sorted_arr):
+        expected_idx = (start_idx + k) % n
+        if pos[value] != expected_idx:
+            return False
+
+    return True
+```
+
+This function works for any list of unique integers (or any comparable objects) and correctly handles the empty‑list case.

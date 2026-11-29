@@ -1,0 +1,25 @@
+Here is the complete Python function that takes a list of numbers, converts the numbers between 1 and 9 to their word equivalents, sorts the list, and then reverses it:
+
+```python
+def convert_numbers_to_words(num_list):
+    num_words = {
+        1: 'One',
+        2: 'Two',
+        3: 'Three',
+        4: 'Four',
+        5: 'Five',
+        6: 'Six',
+        7: 'Seven',
+        8: 'Eight',
+        9: 'Nine'
+    }
+    num_list = [num for num in num_list if 1 <= num <= 9]
+    num_list.sort()
+    return [num_words.get(num, '') for num in num_list][::-1]
+
+# Test the function
+numbers = [12, 25, 31, 41, 52]
+print(convert_numbers_to_words(numbers))
+```
+
+This function first filters out any numbers outside of the range 1-9. It then sorts the filtered list and converts the numbers to their word equivalents using the `num_words` dictionary. Finally, it reverses the list using slicing (`[::-1]`) and returns the result.

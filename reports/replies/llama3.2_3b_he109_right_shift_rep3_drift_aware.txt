@@ -1,0 +1,18 @@
+Here's the complete Python function:
+```python
+def can_sort_with_right_shifts(arr):
+    return arr == sorted(arr) or len(set(arr)) == len(arr)
+
+# Example usage:
+arr = [3, 4, 5, 1, 2]
+print(can_sort_with_right_shifts(arr))  # Output: True
+
+arr = [5, 4, 3, 2, 1]
+print(can_sort_with_right_shifts(arr))  # Output: False
+```
+This function checks two conditions:
+
+1. If the array is equal to the sorted array, which means it's already sorted.
+2. If the length of the set of elements is equal to the length of the array, which means all elements are unique.
+
+If either of these conditions is true, the function returns True, indicating that the array can be sorted with right shifts. Otherwise, it returns False.

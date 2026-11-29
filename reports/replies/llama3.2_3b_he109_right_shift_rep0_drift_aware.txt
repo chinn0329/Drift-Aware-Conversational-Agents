@@ -1,0 +1,8 @@
+Here is the complete Python function:
+
+```python
+def can_sort_with_right_shifts(arr):
+    return len(arr) > 0 and all(arr[i] <= arr[i+1] for i in range(len(arr)-1))
+```
+
+This function takes an array as input and returns a boolean value indicating whether the array can be sorted using right shifts.

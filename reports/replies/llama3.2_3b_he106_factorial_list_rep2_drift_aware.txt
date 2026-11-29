@@ -1,0 +1,23 @@
+Here's the complete Python function:
+
+```python
+import math
+
+def generate_list(n):
+    result = []
+    for i in range(1, n+1):
+        if i % 2 == 0:
+            result.append(math.factorial(i))
+        else:
+            sum_factorial = 0
+            for j in range(1, i+1):
+                sum_factorial += math.factorial(j)
+            result.append(sum_factorial)
+    return result
+
+# Test the function
+n = 10  # Change this to generate a list of different length
+print(generate_list(n))
+```
+
+This function generates a list of length `n`, where the values at even indices are factorials, and the values at odd indices are the sum of factorials from 1 to that index. The function can be easily modified to change the starting value and length of the list.

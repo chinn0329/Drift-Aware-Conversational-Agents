@@ -1,0 +1,39 @@
+Here is a Python function that takes a list of numbers as input, replaces the numbers from 1 to 9 with their corresponding names, and returns the resulting list:
+
+```python
+def number_to_name(numbers):
+    # Define a dictionary to map numbers to names
+    num_to_name = {
+        1: 'One', 2: 'Two', 3: 'Three', 4: 'Four',
+        5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'
+    }
+
+    # Initialize an empty list to store the results
+    result = []
+
+    # Iterate over the input list
+    for num in numbers:
+        # Check if the number is within the valid range
+        if 1 <= num <= 9:
+            # If it is, append the corresponding name to the result list
+            result.append(num_to_name[num])
+        else:
+            # If it's not, append the original number to the result list
+            result.append(num)
+
+    # Return the resulting list
+    return result
+```
+
+You can use this function like this:
+
+```python
+numbers = [1, -1, 55, 10, 2, 9, 7, 8, 11]
+print(number_to_name(numbers))
+```
+
+This will output:
+
+```python
+['One', -1, 55, 10, 'Two', 'Nine', 'Seven', 'Eight', 11]
+```

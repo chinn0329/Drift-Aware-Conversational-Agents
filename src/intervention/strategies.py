@@ -1,25 +1,50 @@
-"""
-Section 7 — The three intervention strategies.
-"""
+from dataclasses import dataclass
+from typing import Protocol
 
+Message = dict  # {"role": "user"|"assistant"|"system", "content": str}
 
-def re_grounding(conversation_history: list, backbone) -> str:
-    """Agent explicitly restates its current understanding of the task and
-    asks for confirmation before proceeding. Cheapest, least disruptive,
-    the default response.
-    """
-    raise NotImplementedError
+class LLM(Protocol):
+    async def chat(self, messages: list[Message]) -> str: ...
 
+@dataclass
+class InterventionResult:
+    action: str                 # "reground" | "rollback" | "clarify"
+    messages: list[Message]     # new history to continue from (WITHOUT the final assistant reply)
+    reply: str                  # what the user sees
+    rollback_to_turn: int | None = None
 
-def rollback(conversation_history: list, contradiction_turn_index: int, backbone) -> list:
-    """Discard everything built on top of the identified turn and retry from
-    that point using all information now available.
-    """
-    raise NotImplementedError
+def _user_text(messages):
+    return "\n".join(f"- {m['content']}" for m in messages if m["role"] == "user")
 
+async def reground(llm: LLM, messages: list[Message]) -> InterventionResult:
+    """Restate everything the user actually said, forbid unstated assumptions, regenerate."""
+    summary = await llm.chat([{"role": "user", "content":
+        "List, as short bullets, every requirement the user has EXPLICITLY stated below. "
+        "Do not add anything that was not stated.\n\n" + _user_text(messages)}])
+    guard = {"role": "system", "content":
+        "Re-grounding note. The user's confirmed requirements are:\n" + summary +
+        "\nIgnore earlier assumptions that conflict with this list. Do not assume anything not listed."}
+    new_msgs = messages[:-1] + [guard] + messages[-1:]   # guard before the latest user turn
+    # if last message is an assistant reply, drop it and regenerate
+    while new_msgs and new_msgs[-1]["role"] == "assistant":
+        new_msgs.pop()
+    reply = await llm.chat(new_msgs)
+    return InterventionResult("reground", new_msgs, reply)
 
-def targeted_clarification(conversation_history: list, ambiguous_element: str, backbone) -> str:
-    """Ask a specific question about the exact ambiguous element identified
-    by the extraction step — not a generic 'can you clarify?'.
-    """
-    raise NotImplementedError
+async def rollback(llm: LLM, messages: list[Message], to_turn: int) -> InterventionResult:
+    """Discard turns after `to_turn`, keep user info as a condensed single message, regenerate."""
+    kept = messages[: 2 * to_turn]                       # 2 messages per turn (user+assistant)
+    later_user = [m for m in messages[2 * to_turn:] if m["role"] == "user"]
+    condensed = {"role": "user", "content":
+        "Here is everything I have told you so far, treat it as one request:\n" +
+        _user_text(kept + later_user)}
+    new_msgs = [condensed]
+    reply = await llm.chat(new_msgs)
+    return InterventionResult("rollback", new_msgs, reply, rollback_to_turn=to_turn)
+
+async def clarify(llm: LLM, messages: list[Message]) -> InterventionResult:
+    """Do not answer. Ask ONE targeted question about the missing information."""
+    q = await llm.chat(messages + [{"role": "system", "content":
+        "Do NOT answer yet. Identify the single most important piece of information that is "
+        "missing or ambiguous, and ask the user exactly one short clarifying question."}])
+    return InterventionResult("clarify", messages[:-1] if messages[-1]["role"] == "assistant" else messages, q)

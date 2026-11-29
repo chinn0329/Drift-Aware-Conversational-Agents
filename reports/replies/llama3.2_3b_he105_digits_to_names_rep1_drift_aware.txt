@@ -1,0 +1,19 @@
+def filter_names():
+    names = {
+        1: "One",
+        2: "Two",
+        3: "Three",
+        4: "Four",
+        5: "Five",
+        6: "Six",
+        7: "Seven",
+        8: "Eight",
+        9: "Nine"
+    }
+
+    # Filter out numbers outside the range of 1 to 9
+    filtered_list = [names[num] for num in [1, -1, 55, 10, 2] if 1 <= num <= 9]
+
+    return filtered_list
+
+print(filter_names())

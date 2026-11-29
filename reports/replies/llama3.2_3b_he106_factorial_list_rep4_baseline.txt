@@ -1,0 +1,21 @@
+Here's the complete Python function:
+
+```python
+import math
+
+def create_list(n):
+    result = [0] * n
+    for i in range(1, n + 1):
+        if i % 2 == 0:
+            result[i - 1] = math.factorial(i)
+        else:
+            result[i - 1] = (i * (i + 1)) // 2
+    return result
+
+# Example usage:
+n = 5
+my_list = create_list(n)
+print(my_list)
+```
+
+This function creates a list of length `n`, where even indices are filled with the factorial of the index, and odd indices are filled with the sum of numbers from 1 to the index. The example usage at the end demonstrates how to use the function with `n=5`.

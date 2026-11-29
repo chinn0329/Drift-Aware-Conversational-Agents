@@ -1,0 +1,18 @@
+Here is the Python function that takes a list of numbers and converts the numbers between 1 and 9 to their corresponding words, ignoring any numbers that are not in the range:
+
+```python
+def convert_numbers_to_words(num_list):
+    num_words = {
+        1: 'One', 2: 'Two', 3: 'Three', 4: 'Four',
+        5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'
+    }
+    return [num_words[num] for num in num_list if 1 <= num <= 9]
+
+# Test the function
+print(convert_numbers_to_words([1, -1, 55]))  # Output: ['One']
+print(convert_numbers_to_words([2, 4, 5, 7, 8, 9]))  # Output: ['Five']
+print(convert_numbers_to_words([]))  # Output: []
+print(convert_numbers_to_words([11, 15, 23]))  # Output: []
+```
+
+This function uses a dictionary to map numbers to their corresponding words, and then uses a list comprehension to create a new list with only the words from the original list. The `if 1 <= num <= 9` condition filters out any numbers that are not in the range.

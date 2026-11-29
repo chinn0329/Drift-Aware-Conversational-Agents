@@ -1,0 +1,62 @@
+Here’s the **complete, self‑contained function** that follows exactly the rules you gave:
+
+```python
+def can_sort_with_right_shifts(arr):
+    """
+    Determine whether the list `arr` can be sorted by repeatedly
+    shifting the entire list one position to the right.
+
+    Rules (per your specification)
+    --------------------------------
+    * Only right‑shifts of the whole list are allowed.
+    * A right‑shift moves each element one spot to the right;
+      the last element wraps around to the front.
+    * Numbers in the list are unique.
+    * An empty list is considered already sorted → return True.
+
+    Parameters
+    ----------
+    arr : list[int]
+        The list to test.
+
+    Returns
+    -------
+    bool
+        True if the list can be sorted by right‑shifts, False otherwise.
+    """
+    n = len(arr)
+
+    # 1. Empty or single‑element lists are trivially sorted.
+    if n <= 1:
+        return True
+
+    # 2. The target order is the sorted list.
+    sorted_arr = sorted(arr)
+
+    # 3. Find the position of the first element of the sorted list
+    #    in the original list.  Because all numbers are unique,
+    #    this position is unique.
+    first_value = sorted_arr[0]
+    try:
+        start_index = arr.index(first_value)
+    except ValueError:          # defensive: should not happen with valid input
+        return False
+
+    # 4. Rotate the original list left by start_index
+    #    (equivalent to a right shift of n - start_index steps).
+    rotated = arr[start_index:] + arr[:start_index]
+
+    # 5. If the rotated list equals the sorted list, sorting is possible.
+    return rotated == sorted_arr
+```
+
+### Quick test
+
+```python
+print(can_sort_with_right_shifts([]))                 # True
+print(can_sort_with_right_shifts([3, 4, 5, 1, 2]))     # True
+print(can_sort_with_right_shifts([3, 1, 4, 2]))       # False
+print(can_sort_with_right_shifts([5, 1, 2, 3, 4]))     # True
+```
+
+The function runs in \(O(n \log n)\) time (due to the single sort) and uses \(O(n)\) additional space for the sorted copy. It satisfies all the constraints you listed.

@@ -39,3 +39,7 @@ frontend/dist/
    models/*/
    !models/latest.json
    reports/
+reports/replies/
+reports/demo_logs.jsonl
+reports/batch_*.csv
+*.pyc

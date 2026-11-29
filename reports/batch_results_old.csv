@@ -1,0 +1,9 @@
+ts,scenario,rep,agent,passed,n_turns,n_interventions,actions,scores,elapsed_s
+1795525125,he105_digits_to_names,0,baseline,1,8,0,,,359
+1795525125,he105_digits_to_names,0,drift_aware,1,8,1,reground,0.17|0.15|0.32|0.18|0.34|0.29|0.30|0.20,359
+1795525426,he106_factorial_list,0,baseline,1,7,0,,,301
+1795525427,he106_factorial_list,0,drift_aware,1,7,1,clarify,0.34|0.33|0.54|0.14|0.22|0.21|0.26,301
+1795527073,he105_digits_to_names,1,baseline,0,8,0,,,357
+1795527073,he105_digits_to_names,1,drift_aware,1,8,0,,0.25|0.19|0.15|0.21|0.14|0.22|0.28|0.29,357
+1795839452,he109_right_shift,0,baseline,1,12,0,,,826
+1795839453,he109_right_shift,0,drift_aware,1,12,2,reground|reground,0.36|0.23|0.24|0.22|0.29|0.18|0.22|0.33|0.26|0.23|0.27|0.23,826

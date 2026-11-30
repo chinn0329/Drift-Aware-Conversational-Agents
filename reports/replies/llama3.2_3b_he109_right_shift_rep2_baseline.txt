@@ -1,32 +1,30 @@
-Here is the complete Python function:
+Here is the complete Python function that determines if an array can be sorted using right shifts:
 
 ```python
-def can_sort_with_right_shifts(arr):
-    if not arr:
-        return True
-
+def can_sort_with_right_shift(arr):
     n = len(arr)
-    if n % 2 == 1:
-        return False
-
-    for i in range(n // 2):
-        if arr[i:] != sorted(arr[i:]):
+    for i in range(n-1):
+        if arr[i] > arr[i+1]:
             return False
-
     return True
 
-# Example usage
-arr = []
-print("Can sort with right shifts:", can_sort_with_right_shifts(arr))
+# Test the function
+arrs = [
+    [],  # Empty array
+    [1, 2, 3, 4, 5],  # Already sorted
+    [5, 4, 3, 2, 1],  # Reverse sorted
+    [3, 4, 5, 1, 2],  # Can be sorted with right shift
+    [2, 1, 3, 4, 5],  # Can be sorted with right shift
+    [1, 2, 3, 4, 5],  # Already sorted
+    [5, 1, 2, 3, 4],  # Can be sorted with right shift
+]
 
-arr = [1, 2, 3, 4, 5]
-print("Can sort with right shifts:", can_sort_with_right_shifts(arr))
-
-arr = [5, 4, 3, 2, 1]
-print("Can sort with right shifts:", can_sort_with_right_shifts(arr))
-
-arr = [3, 4, 5, 1, 2]
-print("Can sort with right shifts:", can_sort_with_right_shifts(arr))
+for arr in arrs:
+    print(f"Can sort with right shift: {can_sort_with_right_shift(arr)}")
 ```
 
-This function checks if the input array can be sorted using right shifts. It first checks if the array is empty, or if its length is odd, in which case it returns False. Then it checks if the array can be sorted by comparing it with its sorted version. If the array can be sorted, it returns True; otherwise, it returns False.
+This function iterates through the array and checks if each element is greater than the next one. If it finds an element that is greater than the next one, it immediately returns `False`, because it means that the array cannot be sorted using right shifts.
+
+If it iterates through the entire array without finding any elements that are greater than the next one, it returns `True`, because it means that the array can be sorted using right shifts.
+
+The function is tested with several example arrays, including an empty array, an already sorted array, a reverse sorted array, and arrays that can be sorted with right shifts.

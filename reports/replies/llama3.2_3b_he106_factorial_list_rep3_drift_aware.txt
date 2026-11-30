@@ -1,30 +1,17 @@
-Here's the complete Python function that generates a list of length `n` where even indices contain the factorial of the index (i.e., the product of consecutive integers up to that index) and odd indices contain the sum of numbers up to that index:
+Here is the complete Python function that creates a list of length n, where even indices are replaced by factorials, and odd indices are replaced by the sum of numbers from 1 to the index:
 
 ```python
 import math
 
-def generate_list(n):
-    """
-    Generate a list of length n where even indices contain the factorial of the index and odd indices contain the sum of numbers up to that index.
-
-    Args:
-        n (int): The length of the list.
-
-    Returns:
-        list: A list of length n where even indices contain the factorial of the index and odd indices contain the sum of numbers up to that index.
-    """
-    result = []
-    for i in range(1, n + 1):
-        if i % 2 == 0:
-            result.append(math.factorial(i))
-        else:
-            result.append(sum(range(1, i + 1)))
-    return result
-
-# Example usage:
-n = 10
-result = generate_list(n)
-print(result)
+def create_list(n):
+    return [math.factorial(i) if i % 2 == 0 else sum(range(1, i + 1)) for i in range(1, n + 1)]
 ```
 
-This function uses a for loop to iterate over the range from 1 to `n` (inclusive), and calculates the factorial and sum accordingly. The resulting list is then returned.
+You can call this function with a desired length, like so:
+
+```python
+my_list = create_list(5)
+print(my_list)  # [1, 2, 6, 24, 15]
+```
+
+This will print a list where even indices are replaced by their corresponding factorials, and odd indices are replaced by the sum of numbers from 1 to that index.

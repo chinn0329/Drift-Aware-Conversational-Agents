@@ -1,51 +1,38 @@
-Here is the complete Python function:
+Here's the complete Python function that filters numbers between 1 and 9, sorts them, and returns the list with words for numbers:
 
-```
-def sort_and_flip_list(original_list):
-    if not original_list:
-        return []
+```python
+def filter_and_sort_numbers(num_list):
+    # Filter numbers between 1 and 9
+    filtered_list = [str(num) for num in num_list if 1 <= num <= 9]
+    
+    # Convert numbers to words
+    number_words = {
+        '1': 'One',
+        '2': 'Two',
+        '3': 'Three',
+        '4': 'Four',
+        '5': 'Five',
+        '6': 'Six',
+        '7': 'Seven',
+        '8': 'Eight',
+        '9': 'Nine'
+    }
+    
+    # Convert numbers to words in the filtered list
+    filtered_list = [number_words[num] for num in filtered_list]
+    
+    # Sort the list
+    sorted_list = sorted(filtered_list)
+    
+    # Reverse the sorted list
+    reversed_list = sorted_list[::-1]
+    
+    return reversed_list
 
-    # Filter out numbers outside the range 1-9
-    filtered_list = [num for num in original_list if 1 <= num <= 9]
-
-    # Sort the filtered list
-    sorted_list = sorted([str(num) for num in filtered_list])
-
-    # Flip the sorted list
-    flipped_list = [str(num) for num in filtered_list if num > 9]
-
-    # Combine the sorted and flipped lists
-    combined_list = sorted_list + flipped_list
-
-    # Replace numbers with their word equivalents
-    word_equivalent_list = []
-    for num in combined_list:
-        if num == '1':
-            word_equivalent_list.append('One')
-        elif num == '2':
-            word_equivalent_list.append('Two')
-        elif num == '3':
-            word_equivalent_list.append('Three')
-        elif num == '4':
-            word_equivalent_list.append('Four')
-        elif num == '5':
-            word_equivalent_list.append('Five')
-        elif num == '6':
-            word_equivalent_list.append('Six')
-        elif num == '7':
-            word_equivalent_list.append('Seven')
-        elif num == '8':
-            word_equivalent_list.append('Eight')
-        elif num == '9':
-            word_equivalent_list.append('Nine')
-        else:
-            word_equivalent_list.append(num)
-
-    return word_equivalent_list
-
-# Test the function
-original_list = [12, 25, 37, 46, 54, 67, 75, 82, 91, 1, -1, 55]
-print(sort_and_flip_list(original_list))
+# Example usage:
+numbers = [1, -1, 55, 123, 456, 789, 101, 234, 567, 890, 111, 222]
+result = filter_and_sort_numbers(numbers)
+print(result)
 ```
 
-This function will take a list of numbers as input, filter out numbers outside the range 1-9, sort the remaining numbers, flip the order of numbers outside the range 1-9, combine the sorted and flipped lists, and replace numbers with their word equivalents. The function returns the resulting list.
+This function first filters the input list to include only numbers between 1 and 9. It then converts these numbers to their corresponding words and stores them in a list. The list is sorted in ascending order, and then reversed to create the final output.

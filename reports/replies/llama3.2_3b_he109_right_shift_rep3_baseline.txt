@@ -1,32 +1,24 @@
 Here is the complete Python function:
 
 ```python
-def can_sort_with_right_shift(arr):
-    if not arr:
+def can_sort_with_right_shifts(arr):
+    if len(arr) == 0:
         return True
-    
-    # Try to sort the array using right shifts
-    for i in range(len(arr)-1):
-        max_idx = i
-        for j in range(i+1, len(arr)):
-            if arr[j] < arr[max_idx]:
-                max_idx = j
-        if max_idx == i:
-            continue
-        arr[i], arr[max_idx] = arr[max_idx], arr[i]
-    
-    # Check if the array is sorted
-    return arr == sorted(arr)
+    max_val = max(arr)
+    arr = sorted(arr)
+    for i in range(len(arr)):
+        num = arr[i]
+        shifted_num = num >> 1
+        if i != 0 and shifted_num != arr[i-1]:
+            return False
+        if i != len(arr) - 1 and shifted_num != arr[i+1]:
+            return False
+    return True
 
-# Example usage
-arr1 = []
-arr2 = [5, 2, 8, 3, 1, 4, 6]
-arr3 = [3, 4, 5, 1, 2]
-arr4 = [1, 2, 3, 4, 5]
-print(can_sort_with_right_shift(arr1))  # True
-print(can_sort_with_right_shift(arr2))  # False
-print(can_sort_with_right_shift(arr3))  # True
-print(can_sort_with_right_shift(arr4))  # True
+# Test the function
+print("Can sort with right shifts:", can_sort_with_right_shifts([]))  # Should return True
+print("Can sort with right shifts:", can_sort_with_right_shifts([3, 4, 5, 1, 2]))  # Should return True
+print("Can sort with right shifts:", can_sort_with_right_shifts([5, 8, 3, 1, 0, 4]))  # Should return False
 ```
 
-This function first tries to sort the array using right shifts. If the array can be sorted using right shifts, it returns `True`. Otherwise, it checks if the array is already sorted and returns the result of this check.
+This function takes an array as input and returns True if the array can be sorted using right shifts, and False otherwise. It first checks if the array is empty, and if so, returns True. Then it finds the maximum value in the array and sorts the array. It then checks if each number can be shifted to the right and placed in its correct position in the sorted array. If any number cannot be shifted to the right and placed in its correct position, the function returns False. If all numbers can be shifted to the right and placed in their correct positions, the function returns True.

@@ -99,7 +99,7 @@ def main(reps):
     os.makedirs("reports", exist_ok=True)
     llm, clf = BackendLLM(provider=PROVIDER, model_name=MODEL), load_classifier()
     fields = ["ts", "scenario", "rep", "agent", "passed", "n_turns", "n_interventions",
-              "actions", "scores", "elapsed_s", "model", "provider"]
+              "actions", "scores", "elapsed_s", "model", "provider", "trigger_mode"]
     new = not os.path.exists(OUT)
     done = done_keys()
     with open(OUT, "a", newline="", encoding="utf-8") as fh:
@@ -133,6 +133,7 @@ def main(reps):
                         "scores": "|".join(f"{t.drift_score:.2f}" for t in dt) if agent == "drift_aware" else "",
                         "elapsed_s": round(el),
                         "model": MODEL, "provider": PROVIDER,
+                        "trigger_mode": os.getenv("BATCH_TRIGGER", "detector"),
                     })
                 fh.flush()
                 print(f"[{name} rep{rep}] done in {el:.0f}s", flush=True)

@@ -1,5 +1,8 @@
 from dataclasses import dataclass
-
+import os, random
+TRIGGER_MODE = os.getenv("BATCH_TRIGGER", "detector")   # detector | random
+_rng = random.Random(int(os.getenv("BATCH_SEED", "0")))
+RANDOM_P = float(os.getenv("RANDOM_P", "0.4"))          # per-turn fire probability
 ROUTE = {                      # dominant signal -> strategy
     "contradiction":     "rollback",   # earlier assumption contradicted -> undo it
     "silent_commitment": "clarify",    # model guessed on underspecified input -> ask
@@ -19,7 +22,13 @@ class Decision:
 
 def decide(info: dict, turn: int, state: PolicyState,
            cooldown: int = 2, max_per_conv: int = 3) -> Decision | None:
-    if not info["intervene"]:
+    if TRIGGER_MODE == "none":
+        return None
+    if TRIGGER_MODE == "random":
+        fire = _rng.random() < RANDOM_P
+    else:
+        fire = info["intervene"]
+    if not fire:
         return None
     if state.count >= max_per_conv or turn - state.last_turn <= cooldown:
         return None                                   # avoid intervention loops

@@ -1,33 +1,24 @@
-Here is the complete Python function:
+Here is the complete Python function that transforms numbers into names and flips the list around, ignoring any numbers that aren't between 1 and 9:
 
 ```python
-def convert_numbers_to_words(numbers):
-    # Define a dictionary with word names for numbers
-    number_words = {
-        "1": "One", "2": "Two", "3": "Three", "4": "Four",
-        "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine"
+def transform_numbers(numbers):
+    if not numbers:
+        return []
+
+    names = {
+        1: "One",
+        2: "Two",
+        3: "Three",
+        4: "Four",
+        5: "Five",
+        6: "Six",
+        7: "Seven",
+        8: "Eight",
+        9: "Nine"
     }
 
-    # Filter numbers between 1 and 9
-    filtered_numbers = [number for number in numbers if 1 <= number <= 9]
-
-    # Sort the filtered numbers
-    sorted_numbers = sorted(filtered_numbers)
-
-    # Flip the sorted list around
-    flipped_numbers = sorted_numbers[::-1]
-
-    # Check if the list is empty
-    if not flipped_numbers:
-        return "The list is empty."
-
-    # Convert numbers to words
-    result = [f"{number} is {number_words[str(number)]}" for number in flipped_numbers]
-    return result
-
-# Example usage:
-numbers = [1, -1, 55, 2, 5, 8, 1, 9]
-print(convert_numbers_to_words(numbers))
+    result = [names[num] for num in numbers if 1 <= num <= 9]
+    return result[::-1]
 ```
 
-This function takes a list of numbers as input, filters out numbers outside the range 1-9, sorts the remaining numbers, flips the list around, and returns the result as a list of strings in the format "number is word". If the input list is empty, the function returns the message "The list is empty."
+This function uses a list comprehension to create the result list, and then uses slicing to reverse the list. If the input list is empty, the function returns an empty list.

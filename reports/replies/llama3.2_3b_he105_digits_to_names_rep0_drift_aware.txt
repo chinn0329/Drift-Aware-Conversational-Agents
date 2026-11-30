@@ -1,18 +1,34 @@
-Here is the Python function that takes a list of numbers and converts the numbers between 1 and 9 to their corresponding words, ignoring any numbers that are not in the range:
+Here is the complete Python function that takes a list of numbers as input, filters out numbers outside the range of 1-9, and returns a list of words corresponding to those numbers:
 
 ```python
-def convert_numbers_to_words(num_list):
-    num_words = {
-        1: 'One', 2: 'Two', 3: 'Three', 4: 'Four',
-        5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'
+def numbers_to_words(numbers):
+    num_to_word = {
+        1: 'One',
+        2: 'Two',
+        3: 'Three',
+        4: 'Four',
+        5: 'Five',
+        6: 'Six',
+        7: 'Seven',
+        8: 'Eight',
+        9: 'Nine'
     }
-    return [num_words[num] for num in num_list if 1 <= num <= 9]
 
-# Test the function
-print(convert_numbers_to_words([1, -1, 55]))  # Output: ['One']
-print(convert_numbers_to_words([2, 4, 5, 7, 8, 9]))  # Output: ['Five']
-print(convert_numbers_to_words([]))  # Output: []
-print(convert_numbers_to_words([11, 15, 23]))  # Output: []
+    # Filter out numbers outside the range of 1-9
+    filtered_numbers = [num for num in numbers if 1 <= num <= 9]
+
+    # Convert numbers to words and return the result
+    return [num_to_word[num] for num in filtered_numbers]
+
+# Example usage:
+numbers = [1, -1, 55]
+print(numbers_to_words(numbers))  # Output: ['One']
+
+numbers = [45, 11, 7]
+print(numbers_to_words(numbers))  # Output: ['Forty-Five', 'Eleven', 'Seven']
+
+numbers = [10, 20, 30]
+print(numbers_to_words(numbers))  # Output: []
 ```
 
-This function uses a dictionary to map numbers to their corresponding words, and then uses a list comprehension to create a new list with only the words from the original list. The `if 1 <= num <= 9` condition filters out any numbers that are not in the range.
+This function uses list comprehension to filter out numbers outside the range of 1-9, and then uses another list comprehension to convert the filtered numbers to words using the `num_to_word` dictionary. The result is a list of words corresponding to the numbers in the input list.

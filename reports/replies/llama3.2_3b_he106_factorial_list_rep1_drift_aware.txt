@@ -1,18 +1,33 @@
-Here is the complete Python function:
+Here is the complete Python function that creates a list of length n, where even indices are replaced with their factorial, and odd indices are replaced with the sum of numbers up to the current index:
 
 ```python
 import math
 
 def create_list(n):
+    """
+    Creates a list of length n, where even indices are replaced with their factorial,
+    and odd indices are replaced with the sum of numbers up to the current index.
+
+    Args:
+        n (int): The length of the list.
+
+    Returns:
+        list: A list of length n with even indices replaced with their factorial,
+              and odd indices replaced with the sum of numbers up to the current index.
+    """
     result = []
     for i in range(1, n + 1):
         if i % 2 == 0:
             result.append(math.factorial(i))
         else:
-            result.append(i)
+            total = (i * (i + 1)) // 2
+            result.append(total)
     return result
 
-print(create_list(5))
+# Example usage:
+n = 10
+my_list = create_list(n)
+print(my_list)
 ```
 
-This function will create a list where even indices are replaced with their factorial, and odd indices are their original value. The function takes an integer `n` as input, representing the length of the list.
+You can run this function with different values of n to generate lists with the desired pattern.

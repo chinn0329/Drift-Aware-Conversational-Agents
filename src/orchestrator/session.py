@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 from src.intervention import strategies as S
 from src.intervention.policy import decide, PolicyState, rollback_target
 import os, json, time
+def _snap(msgs, n=300):
+    return [{"role": m["role"], "content": m["content"][:n]} for m in msgs]
 
 @dataclass
 class TurnRecord:
@@ -16,6 +18,8 @@ class TurnRecord:
     contributions: dict | None = None
     intervention: str | None = None      # reground / rollback / clarify
     reason: str | None = None
+    history_before: list | None = None
+    history_after: list | None = None
 
 class BaselineAgent:
     def __init__(self, llm): self.llm, self.messages, self.turns = llm, [], []
@@ -71,6 +75,8 @@ class DriftAwareAgent:
 
             d = None if final else decide(info, turn, self.pstate)
             if d:
+                orig_reply = reply
+                before = _snap(self.messages + [{"role": "assistant", "content": orig_reply}])
                 if d.action == "rollback":
                     k = rollback_target(self.scores[:-1], info["threshold"])
                     res = await S.rollback(self.llm, self.messages, k)
@@ -82,8 +88,10 @@ class DriftAwareAgent:
                     res = await S.reground(self.llm, self.messages)
                 self.messages = res.messages
                 reply = res.reply
+                after = _snap(self.messages + [{"role": "assistant", "content": reply}])
+                d.reason = f"{d.reason} · history {len(before)} -> {len(after)} msgs"
                 rec.reply, rec.intervention, rec.reason = reply, res.action, d.reason
-
+                rec.history_before, rec.history_after = before, after
             self.messages.append({"role": "assistant", "content": reply})
             self.turns.append(rec)
 

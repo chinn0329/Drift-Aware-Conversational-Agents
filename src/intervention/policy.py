@@ -33,6 +33,9 @@ def decide(info: dict, turn: int, state: PolicyState,
     if state.count >= max_per_conv or turn - state.last_turn <= cooldown:
         return None                                   # avoid intervention loops
     action = ROUTE.get(info["dominant_signal"], "reground")
+    forced = os.getenv("DEMO_FORCE_ACTION")          # demo only: reground | rollback | clarify
+    if forced and turn >= int(os.getenv("DEMO_FORCE_FROM_TURN", "4")):
+        action = forced
     state.last_turn, state.count = turn, state.count + 1
     return Decision(action, f"{info['dominant_signal']} (score {info['drift_score']:.2f} ≥ {info['threshold']:.2f})")
 

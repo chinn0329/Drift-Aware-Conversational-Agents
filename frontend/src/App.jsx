@@ -7,6 +7,7 @@ import InterventionLog from "./components/InterventionLog";
 import ScoreGauge from "./components/ScoreGauge";
 import SignalTimeline from "./components/SignalTimeline";
 import StatCards from "./components/StatCards";
+import HistoryDiff from "./components/HistoryDiff";
 
 const API = "http://localhost:8000";
 
@@ -161,17 +162,21 @@ export default function App() {
         drift.length === 0 ? (
           <div className="card muted">No data yet. Run a scenario or send a message in the Conversation tab.</div>
         ) : (
-          <div className="two-col">
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <DriftSparkline turns={drift} threshold={threshold} />
-              <SignalTimeline turns={drift} />
-              <FeaturePanel turn={last} />
+          <>
+            <div className="two-col">
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <DriftSparkline turns={drift} threshold={threshold} />
+                <SignalTimeline turns={drift} />
+                <FeaturePanel turn={last} />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <ScoreGauge turns={drift} threshold={threshold} />
+                <InterventionLog turns={drift} />
+              </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <ScoreGauge turns={drift} threshold={threshold} />
-              <InterventionLog turns={drift} />
-            </div>
-          </div>
+
+            <HistoryDiff turns={drift} />
+          </>
         )
       )}
 

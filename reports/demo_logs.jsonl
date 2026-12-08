@@ -1020,3 +1020,12 @@
 {"ts": 1796737242.7126548, "turn": 6, "score": 0.36471787229627267, "signal": null, "action": null}
 {"ts": 1796737242.750034, "turn": 7, "score": 0.4148479003114558, "signal": null, "action": null}
 {"ts": 1796737242.7900453, "turn": 8, "score": 0.6451850712005957, "signal": "confidence", "action": "rollback"}
+{"ts": 1796737716.8717165, "turn": 1, "score": 0.047919926325414836, "signal": null, "action": null}
+{"ts": 1796737716.8877268, "turn": 2, "score": 0.21662219025133136, "signal": null, "action": null}
+{"ts": 1796737716.9625688, "turn": 3, "score": 0.39765048701721023, "signal": null, "action": null}
+{"ts": 1796737716.9981096, "turn": 4, "score": 0.44719312225267754, "signal": null, "action": null}
+{"ts": 1796737717.0331151, "turn": 5, "score": 0.6461134135429245, "signal": "self_consistency", "action": "rollback"}
+{"ts": 1796737717.0729036, "turn": 6, "score": 0.2139978718342158, "signal": null, "action": null}
+{"ts": 1796737717.1241078, "turn": 7, "score": 0.3102760155190776, "signal": null, "action": null}
+{"ts": 1796737717.1653128, "turn": 8, "score": 0.46506759087732175, "signal": null, "action": null}
+{"ts": 1796737717.2096715, "turn": 9, "score": 0.5958890319044662, "signal": "confidence", "action": "rollback"}

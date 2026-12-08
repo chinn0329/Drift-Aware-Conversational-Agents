@@ -31,13 +31,25 @@ async def reground(llm: LLM, messages: list[Message]) -> InterventionResult:
     reply = await llm.chat(new_msgs)
     return InterventionResult("reground", new_msgs, reply)
 
+PREFIX = "Here is everything I have told you so far, treat it as one request:\n"
+
+def _user_items(messages):
+    items = []
+    for m in messages:
+        if m["role"] != "user":
+            continue
+        c = m["content"]
+        if c.startswith(PREFIX):
+            items += [ln[2:] for ln in c[len(PREFIX):].splitlines() if ln.startswith("- ")]
+        else:
+            items.append(c)
+    return items
+
 async def rollback(llm: LLM, messages: list[Message], to_turn: int) -> InterventionResult:
     """Discard turns after `to_turn`, keep user info as a condensed single message, regenerate."""
     kept = messages[: 2 * to_turn]                       # 2 messages per turn (user+assistant)
     later_user = [m for m in messages[2 * to_turn:] if m["role"] == "user"]
-    condensed = {"role": "user", "content":
-        "Here is everything I have told you so far, treat it as one request:\n" +
-        _user_text(kept + later_user)}
+    condensed = {"role": "user", "content": PREFIX + "\n".join(f"- {t}" for t in _user_items(kept + later_user))}
     new_msgs = [condensed]
     reply = await llm.chat(new_msgs)
     return InterventionResult("rollback", new_msgs, reply, rollback_to_turn=to_turn)
